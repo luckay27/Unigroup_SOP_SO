@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP, Struktur Organisasi & Matriks RACI Stock Opname (SO) — UNIGROUP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pengaturan Font Dasar & Warna */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Palet Warna Korporat */
+        .bg-unigroup-navy { background-color: #0f2b46; }
+        .text-unigroup-navy { color: #0f2b46; }
+        .border-unigroup-navy { border-color: #0f2b46; }
+        .bg-unigroup-red { background-color: #c81e1e; }
+        .text-unigroup-red { color: #c81e1e; }
+        .border-unigroup-red { border-color: #c81e1e; }
+
+        /* Styling Accordion / Details */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Optimalisasi Cetak / Simpan PDF */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10.5px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            .avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            /* Memastikan warna latar belakang tercetak */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            details {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="py-6 px-3 sm:px-6 lg:px-8">
+
+    <!-- Bar Aksi Atas (Tersembunyi saat dicetak) -->
+    <div class="no-print max-w-5xl mx-auto mb-5 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-unigroup-navy text-white font-bold text-sm">SO</span>
+            <div>
+                <p class="text-sm font-semibold text-slate-800">Standar Operasional Permanen — Siap Cetak PDF</p>
+                <p class="text-xs text-slate-500">Dioptimalkan untuk kertas A4 (Portrait). Rincian jabatan otomatis dibuka saat dicetak.</p>
+            </div>
+        </div>
+        <button 
+            onclick="printDocument()" 
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-unigroup-navy hover:bg-slate-800 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Cetak / Simpan PDF
+        </button>
+    </div>
+
+    <!-- Kontainer Dokumen Utama -->
+    <main class="print-container max-w-5xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+        
+        <!-- Header Resmi Bersih -->
+        <header class="bg-unigroup-navy text-white p-6 sm:p-8 border-b-4 border-unigroup-red">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold tracking-wider uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-unigroup-red"></span>
+                    Standar Operasional Prosedur (SOP) Permanen
+                </div>
+                <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-tight">
+                    SOP, STRUKTUR ORGANISASI & MATRIKS RACI<br>
+                    <span class="text-slate-200 font-bold text-lg sm:text-xl lg:text-2xl">STOCK OPNAME (SO) — UNIGROUP</span>
+                </h1>
+                <p class="mt-2.5 text-xs sm:text-sm font-medium text-slate-300 tracking-wide">
+                    Berlaku Tetap & Berkelanjutan  |  Berbasis Struktur Jabatan
+                </p>
+            </div>
+        </header>
+
+        <div class="p-5 sm:p-8 space-y-9">
+
+            <!-- BAGIAN 01: Struktur Organisasi & Rantai Komando (Org Chart Visual) -->
+            <section class="avoid-break">
+                <div class="flex items-center gap-3 mb-4 pb-2 border-b-2 border-slate-200">
+                    <span class="bg-unigroup-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">01</span>
+                    <h2 class="text-base sm:text-lg font-bold text-unigroup-navy uppercase tracking-wide">Struktur Organisasi & Rantai Komando <span class="text-xs font-semibold text-slate-500 normal-case">(Org Chart)</span></h2>
+                </div>
+
+                <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+                    Seluruh instruksi, pelaporan, dan persetujuan wajib mengikuti garis hierarki <strong>berbasis jabatan</strong> di bawah ini. Tidak ada instruksi atau koordinasi yang diperbolehkan melompati struktur.
+                </p>
+
+                <!-- Org Chart Container -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6">
+                    
+                    <!-- LEVEL 1: C-LEVEL -->
+<div class="flex flex-col items-center">
+    <div class="bg-unigroup-navy text-white rounded-lg px-6 py-3 shadow-sm border-2 border-slate-900 text-center w-full max-w-xl">
+        <p class="text-[10px] font-bold text-red-300 uppercase tracking-widest">Level 1 — Manajemen Eksekutif</p>
+        <p class="text-sm sm:text-base font-extrabold mt-0.5 leading-snug">
+            <span class="whitespace-nowrap">CEO (Hendra)</span>  /  
+            <span class="whitespace-nowrap">CFO (Yenni)</span>  /  
+            <span class="whitespace-nowrap">COO (Michael)</span>
+        </p>
+        <p class="text-[11px] text-slate-300 mt-0.5">Otoritas Akhir Kebijakan, Anggaran & Evaluasi</p>
+    </div>
+    <!-- Garis Vertikal -->
+    <div class="w-0.5 h-6 bg-slate-400"></div>
+</div>
+
+                    <!-- LEVEL 2: MANAGER FRONTEND -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white border-2 border-unigroup-navy rounded-lg px-6 py-3 shadow-sm text-center w-full max-w-md relative">
+                            <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-unigroup-red text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">Single Point of Entry</span>
+                            <p class="text-[10px] font-bold text-unigroup-red uppercase tracking-widest mt-1">Level 2 — Pengendali & Koordinator Utama</p>
+                            <p class="text-sm sm:text-base font-extrabold text-unigroup-navy mt-0.5">Manager Frontend <span class="text-slate-500 font-semibold">(Lucky)</span></p>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Satu Pintu Laporan SO ke C-Level & Persetujuan Lintas Divisi</p>
+                        </div>
+                        <!-- Garis Vertikal Turun ke Garis Horizontal -->
+                        <div class="w-0.5 h-6 bg-slate-400 hidden md:block"></div>
+                    </div>
+
+                    <!-- Garis Penghubung Horizontal (Desktop) -->
+                    <div class="hidden md:grid grid-cols-3 w-full max-w-4xl mx-auto">
+                        <div class="border-t-2 border-l-2 border-slate-400 h-5 rounded-tl-md"></div>
+                        <div class="border-t-2 border-slate-400 h-5 relative">
+                            <div class="w-0.5 h-5 bg-slate-400 mx-auto"></div>
+                        </div>
+                        <div class="border-t-2 border-r-2 border-slate-400 h-5 rounded-tr-md"></div>
+                    </div>
+
+                    <!-- LEVEL 3: 3 JALUR SEJAJAR -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3 md:mt-0 w-full max-w-4xl mx-auto">
+                        
+                        <!-- JALUR A: FAT -->
+                        <div class="flex flex-col items-center bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                            <span class="text-[10px] font-bold text-white bg-unigroup-navy px-2.5 py-0.5 rounded uppercase tracking-wider mb-3">Jalur A — FAT</span>
+                            
+                            <div class="w-full bg-slate-50 border border-unigroup-navy/40 border-l-4 border-l-[#0f2b46] rounded-lg p-2.5 text-center">
+                                <p class="text-xs font-extrabold text-unigroup-navy">SPV FAT <span class="text-slate-500 font-semibold">(Tata)</span></p>
+                                <p class="text-[10px] text-slate-500">Data Selisih & Accurate</p>
+                            </div>
+                            
+                            <div class="w-0.5 h-4 bg-slate-400"></div>
+                            
+                            <div class="w-full space-y-2 border-t-2 border-slate-300 pt-2">
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+                                    <p class="text-[11px] font-bold text-slate-800">Accounting Staff <span class="text-slate-500 font-normal">(Reni)</span></p>
+                                    <p class="text-[10px] text-slate-500">Co-PIC / Backup FAT</p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+                                    <p class="text-[11px] font-bold text-slate-800">Inventory Control <span class="text-slate-500 font-normal">(Gugun)</span></p>
+                                    <p class="text-[10px] text-slate-500">Auditor Lapangan (FAT)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- JALUR B: OPERASIONAL & GUDANG -->
+                        <div class="flex flex-col items-center bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                            <span class="text-[10px] font-bold text-white bg-unigroup-navy px-2.5 py-0.5 rounded uppercase tracking-wider mb-3">Jalur B — Operasional & Gudang</span>
+                            
+                            <div class="w-full bg-slate-50 border border-unigroup-navy/40 border-l-4 border-l-[#0f2b46] rounded-lg p-2.5 text-center">
+                                <p class="text-xs font-extrabold text-unigroup-navy">Manager PPIC <span class="text-slate-500 font-semibold">(Mega)</span></p>
+                                <p class="text-[10px] text-slate-500">Produksi, WIP & Material</p>
+                            </div>
+                            
+                            <div class="w-0.5 h-4 bg-slate-400"></div>
+                            
+                            <div class="w-full bg-slate-50 border border-unigroup-navy/40 border-l-4 border-l-[#0f2b46] rounded-lg p-2.5 text-center">
+                                <p class="text-xs font-bold text-slate-900">SPV / Koordinator Gudang <span class="text-slate-500 font-semibold">(Mustopa)</span></p>
+                                <p class="text-[10px] text-slate-500">Eksekusi Area & Pengawasan</p>
+                            </div>
+
+                            <div class="w-0.5 h-4 bg-slate-400"></div>
+
+                            <div class="w-full space-y-2 border-t-2 border-slate-300 pt-2">
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+                                    <p class="text-[11px] font-bold text-slate-800">Admin Gudang <span class="text-slate-500 font-normal">(Sandi)</span></p>
+                                    <p class="text-[10px] text-slate-500">Administrasi & Mutasi Stok</p>
+                                </div>
+                                <div class="bg-slate-50 border border-dashed border-slate-300 rounded-lg p-2 text-center">
+                                    <p class="text-[11px] font-bold text-slate-700">Tenaga Bantuan / Freelance</p>
+                                    <p class="text-[10px] text-slate-500">Eksekusi Hitung/Angkat Fisik</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- JALUR C: SUPPORT & KONTROL -->
+                        <div class="flex flex-col items-center bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                            <span class="text-[10px] font-bold text-white bg-unigroup-red px-2.5 py-0.5 rounded uppercase tracking-wider mb-3">Jalur C — Support & Kontrol</span>
+                            
+                            <div class="w-full space-y-2.5">
+                                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#c81e1e] rounded-lg p-2.5 text-center">
+                                    <p class="text-xs font-bold text-slate-900">Manager HR <span class="text-slate-500 font-semibold">(Radian)</span></p>
+                                    <p class="text-[10px] text-slate-500">Administrasi SDM & Tenaga Bantuan</p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#c81e1e] rounded-lg p-2.5 text-center">
+                                    <p class="text-xs font-bold text-slate-900">Sales Admin <span class="text-slate-500 font-semibold">(Septi)</span></p>
+                                    <p class="text-[10px] text-slate-500">Penguncian / Cut-Off DO & SJ</p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#c81e1e] rounded-lg p-2.5 text-center">
+                                    <p class="text-xs font-bold text-slate-900">Drafter / Pemetaan Layout <span class="text-slate-500 font-semibold">(Rafi)</span></p>
+                                    <p class="text-[10px] text-slate-500">Penomoran Rak & Peta Lokasi</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAGIAN 02: Daftar Jabatan & Rincian Tugas (Hide-Expand / Accordion) -->
+            <section class="avoid-break">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-2 border-b-2 border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-unigroup-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">02</span>
+                        <h2 class="text-base sm:text-lg font-bold text-unigroup-navy uppercase tracking-wide">Daftar Jabatan & Rincian Tugas</h2>
+                    </div>
+                    <div class="no-print flex items-center gap-2">
+                        <button type="button" onclick="toggleAllRoles(true)" class="text-[11px] font-semibold px-3 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer transition-colors">
+                            Buka Semua
+                        </button>
+                        <button type="button" onclick="toggleAllRoles(false)" class="text-[11px] font-semibold px-3 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer transition-colors">
+                            Tutup Semua
+                        </button>
+                    </div>
+                </div>
+
+                <p class="no-print text-xs text-slate-500 mb-3">Klik masing-masing jabatan di bawah ini untuk melihat rincian tugas, wewenang, dan batasannya.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="roles-accordion">
+                    <!-- 1. C-Level -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">CEO (Hendra) / CFO (Yenni) / COO (Michael)</span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Otoritas tertinggi persetujuan kebijakan SO, anggaran biaya operasional/lembur, serta pengesahan akhir koreksi (<em>adjustment</em>) nilai persediaan.</p>
+                            <p><strong>Batasan:</strong> Menerima laporan terpadu satu pintu dari Manager Frontend dalam forum presentasi resmi.</p>
+                        </div>
+                    </details>
+
+                    <!-- 2. Manager Frontend -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Manager Frontend <span class="text-slate-500 font-normal">(Lucky)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Pengawas & pengendali utama jalur informasi SO (<em>Single Point of Entry</em>), pemberi persetujuan (ACC) jadwal, perubahan rencana lapangan, serta kebutuhan tenaga bantuan.</p>
+                            <p><strong>Batasan:</strong> Menjamin seluruh data dan hasil SO terkonsolidasi rapi sebelum dipresentasikan ke C-Level.</p>
+                        </div>
+                    </details>
+
+                    <!-- 3. Manager HR -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Manager HR <span class="text-slate-500 font-normal">(Radian)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Mengelola administrasi SDM, absensi, penerbitan surat tugas, validasi lembur, dan pembayaran tenaga bantuan/freelance.</p>
+                            <p><strong>Batasan:</strong> Tidak menentukan teknis lapangan maupun jadwal SO. Memproses permintaan tenaga bantuan yang telah dilengkapi ACC resmi.</p>
+                        </div>
+                    </details>
+
+                    <!-- 4. SPV FAT -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">SPV FAT <span class="text-slate-500 font-normal">(Tata)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Penanggung jawab utama pengolahan data selisih, rekonsiliasi fisik vs sistem, penyusunan Berita Acara Selisih, dan input penyesuaian Accurate.</p>
+                            <p><strong>Batasan:</strong> Dilarang menyimpan data hanya di perangkat pribadi; wajib mengunggah hasil olahan ke Shared Drive perusahaan.</p>
+                        </div>
+                    </details>
+
+                    <!-- 5. Accounting Staff -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Accounting Staff <span class="text-slate-500 font-normal">(Reni)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Dukungan penuh rekonsiliasi data persediaan dan Accurate, serta memegang akses dan salinan data sebagai <em>backup</em> penuh SPV FAT.</p>
+                            <p><strong>Batasan:</strong> Memastikan kelangsungan pelaporan keuangan tetap berjalan tanpa ketergantungan pada satu individu.</p>
+                        </div>
+                    </details>
+
+                    <!-- 6. Inventory Control / Auditor Lapangan -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Inventory Control / Auditor Lapangan FAT <span class="text-slate-500 font-normal">(Gugun)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Verifikator independen di lapangan untuk mencocokkan hitungan fisik barang dengan catatan gudang dan sistem sebelum masuk rekonsiliasi FAT.</p>
+                            <p><strong>Batasan:</strong> Tidak berfungsi sebagai tenaga angkut, serta dilarang meneruskan permintaan tenaga bantuan langsung ke HR.</p>
+                        </div>
+                    </details>
+
+                    <!-- 7. Manager PPIC -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Manager PPIC <span class="text-slate-500 font-normal">(Mega)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Koordinasi perencanaan produksi, kesiapan area <em>Work in Process</em> (WIP), serta pengelolaan alur bahan baku (RM) selama siklus SO.</p>
+                            <p><strong>Batasan:</strong> Menjamin lini produksi menghentikan mutasi fisik material saat jadwal <em>cut-off</em> berlangsung.</p>
+                        </div>
+                    </details>
+
+                    <!-- 8. SPV / Koordinator Gudang -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">SPV / Koordinator Gudang <span class="text-slate-500 font-normal">(Mustopa)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Pelaksana utama penyiapan fisik area gudang, pengelompokan barang per zona, pengajuan kebutuhan tenaga bantuan, dan pengawasan langsung di lapangan.</p>
+                            <p><strong>Batasan:</strong> Seluruh pengajuan tenaga bantuan wajib melalui ACC Manager Frontend sebelum diteruskan ke Manager HR.</p>
+                        </div>
+                    </details>
+
+                    <!-- 9. Admin Gudang -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Admin Gudang <span class="text-slate-500 font-normal">(Sandi)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Administrasi pencatatan barang masuk/keluar, input mutasi gudang harian, dan penyiapan daftar saldo sistem gudang untuk kebutuhan hitung fisik.</p>
+                            <p><strong>Batasan:</strong> Dilarang melakukan koreksi (<em>adjustment</em>) angka stok secara sepihak tanpa Berita Acara resmi.</p>
+                        </div>
+                    </details>
+
+                    <!-- 10. Sales Admin -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Sales Admin <span class="text-slate-500 font-normal">(Septi)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Melakukan penguncian (<em>cut-off</em>) penerbitan DO dan Surat Jalan (SJ) pada jadwal SO agar tidak terjadi pergerakan stok keluar selama penghitungan.</p>
+                            <p><strong>Batasan:</strong> Pengiriman darurat saat SO dibekukan total kecuali mendapat ACC tertulis dari Manager Frontend & C-Level.</p>
+                        </div>
+                    </details>
+
+                    <!-- 11. Drafter / Pemetaan Layout -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-unigroup-navy">Drafter / Pemetaan Layout <span class="text-slate-500 font-normal">(Rafi)</span></span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Menyiapkan dan memperbarui peta lokasi barang, zonasi gudang/pabrik, serta standarisasi penomoran rak untuk mempermudah audit fisik.</p>
+                            <p><strong>Batasan:</strong> Bekerja sebagai tim pendukung koordinasi bersama SPV Gudang dan Inventory Control.</p>
+                        </div>
+                    </details>
+
+                    <!-- 12. Tenaga Bantuan / Freelance -->
+                    <details class="role-card group bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <span class="text-xs sm:text-sm font-bold text-slate-700">Tenaga Bantuan / Freelance</span>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100 bg-slate-50/50 space-y-1.5">
+                            <p><strong>Tugas & Wewenang:</strong> Eksekutor bantu angkat, perapihan, dan penghitungan fisik dasar di bawah komando langsung SPV / Koordinator Gudang.</p>
+                            <p><strong>Batasan:</strong> Tidak berhak mengakses data sistem dan hanya dapat bekerja setelah pengajuan resmi disetujui.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- BAGIAN 03: Matriks RACI (Berbasis Jabatan) -->
+            <section class="avoid-break">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-2 border-b-2 border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-unigroup-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">03</span>
+                        <h2 class="text-base sm:text-lg font-bold text-unigroup-navy uppercase tracking-wide">Matriks RACI <span class="text-xs font-semibold text-slate-500 normal-case">(Berbasis Jabatan)</span></h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">R = Responsible (Eksekutor)</span>
+                        <span class="px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200">A = Accountable (Wajib ACC)</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">C/I = Consulted / Informed</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                        <thead>
+                            <tr class="bg-unigroup-navy text-white">
+                                <th class="py-3 px-3 font-semibold w-[22%]">Aktivitas / Area</th>
+                                <th class="py-3 px-3 font-semibold w-[20%]">PIC Utama (R)</th>
+                                <th class="py-3 px-3 font-semibold w-[16%]">Wajib ACC (A)</th>
+                                <th class="py-3 px-3 font-semibold w-[16%]">Support / Info (C/I)</th>
+                                <th class="py-3 px-3 font-semibold w-[26%]">Batasan & Catatan Kritis</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">1. Pengawasan Total & Laporan Final ke C-Level</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">Manager Frontend</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">CEO / CFO / COO</td>
+                                <td class="py-2.5 px-3 text-slate-600">SPV FAT, Manager PPIC</td>
+                                <td class="py-2.5 px-3 text-slate-600">Satu pintu pelaporan; tidak boleh ada laporan liar di luar jalur resmi.</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">2. Cut-Off DO / Surat Jalan & Penguncian Transaksi</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">Sales Admin</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">Manager Frontend</td>
+                                <td class="py-2.5 px-3 text-slate-600">CFO, Admin Gudang</td>
+                                <td class="py-2.5 px-3 text-slate-600">Seluruh penerbitan DO/SJ dibekukan selama jadwal penghitungan SO berlangsung.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">3. Pemetaan Layout & Penomoran Zona/Rak</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">Drafter / Pemetaan Layout</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">Manager Frontend</td>
+                                <td class="py-2.5 px-3 text-slate-600">SPV Gudang, Inventory Control</td>
+                                <td class="py-2.5 px-3 text-slate-600">Standarisasi kode lokasi wajib selesai sebelum penghitungan dimulai.</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">4. Kesiapan Fisik Gudang & Area Produksi (WIP/RM)</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">SPV Gudang & Manager PPIC</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">Manager Frontend</td>
+                                <td class="py-2.5 px-3 text-slate-600">Admin Gudang</td>
+                                <td class="py-2.5 px-3 text-slate-600">Area wajib tertata per zona dan bebas mutasi sebelum auditor masuk.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">5. Pengajuan & Pengawasan Tenaga Bantuan</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">SPV / Koordinator Gudang</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">Manager Frontend</td>
+                                <td class="py-2.5 px-3 text-slate-600">Manager HR, Inventory Control</td>
+                                <td class="py-2.5 px-3 text-slate-600">Wajib tertulis: jumlah orang, durasi hari, target area, dan pengawas lapangan.</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">6. Verifikasi Fisik Independen (Audit Lapangan)</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">Inventory Control (FAT)</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">SPV FAT & Manager Frontend</td>
+                                <td class="py-2.5 px-3 text-slate-600">SPV Gudang, Tenaga Bantuan</td>
+                                <td class="py-2.5 px-3 text-slate-600">Berperan sebagai verifikator independen, bukan tenaga angkut.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">7. Administrasi, Absensi & Pembayaran Tenaga Bantuan</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">Manager HR</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">CFO</td>
+                                <td class="py-2.5 px-3 text-slate-600">Manager Frontend</td>
+                                <td class="py-2.5 px-3 text-slate-600">Murni urusan administrasi/pembayaran; tidak menentukan teknis atau jadwal SO.</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-semibold text-slate-900">8. Olah Data Selisih & Input Accurate</td>
+                                <td class="py-2.5 px-3 text-slate-700 font-medium">SPV FAT & Accounting Staff</td>
+                                <td class="py-2.5 px-3 font-semibold text-unigroup-red">CFO & Manager Frontend</td>
+                                <td class="py-2.5 px-3 text-slate-600">Inventory Control, Admin Gudang</td>
+                                <td class="py-2.5 px-3 text-slate-600">Accounting Staff wajib memegang akses & salinan penuh sebagai Co-PIC/Backup.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- BAGIAN 04: Aturan & Mekanisme SO Berkelanjutan -->
+            <section class="avoid-break">
+                <div class="flex items-center gap-3 mb-4 pb-2 border-b-2 border-slate-200">
+                    <span class="bg-unigroup-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">04</span>
+                    <h2 class="text-base sm:text-lg font-bold text-unigroup-navy uppercase tracking-wide">Aturan & Mekanisme SO Berkelanjutan</h2>
+                </div>
+
+                <!-- Grid 3 Siklus SO -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-[#0f2b46] rounded-xl p-4">
+                        <h3 class="text-sm font-bold text-unigroup-navy mb-2">1. SO Harian (Cycle Count)</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li><strong>Fokus:</strong> Item <em>fast-moving</em> & mutasi hari berjalan.</li>
+                            <li><strong>Pelaksana:</strong> Admin Gudang & SPV Gudang.</li>
+                            <li><strong>Kontrol:</strong> Inventory Control (sampling acak).</li>
+                            <li><strong>Batas Lapor:</strong> Maksimal pukul 17.00 WIB di hari yang sama.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-[#0f2b46] rounded-xl p-4">
+                        <h3 class="text-sm font-bold text-unigroup-navy mb-2">2. SO Mingguan</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li><strong>Fokus:</strong> Rekonsiliasi barang retur, aksesoris, CL & area WIP.</li>
+                            <li><strong>Pelaksana:</strong> SPV Gudang & Inventory Control.</li>
+                            <li><strong>Kontrol:</strong> SPV FAT & Manager PPIC.</li>
+                            <li><strong>Batas Lapor:</strong> Maksimal H+1 hari kerja setelah hitung.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-[#c81e1e] rounded-xl p-4">
+                        <h3 class="text-sm font-bold text-unigroup-red mb-2">3. SO Bulanan (Cut-Off)</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li><strong>Fokus:</strong> Menyeluruh (RM, FG, WIP, Aksesoris) untuk tutup buku.</li>
+                            <li><strong>Jadwal:</strong> H-1 persiapan & penguncian DO/SJ; H+2 maksimal rekonsiliasi Accurate.</li>
+                            <li><strong>Kontrol:</strong> Manager Frontend, SPV FAT & CFO.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Standar Format Laporan & Presentasi Wajib -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-unigroup-navy text-white text-[10px] font-bold uppercase">Wajib</span>
+                            <h3 class="text-sm font-bold text-slate-900">Standar Format Laporan</h3>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed mb-2">
+                            Laporan <strong>dilarang</strong> hanya berupa teks lepas di grup pesan. Wajib disampaikan dalam format <strong>Excel / PDF</strong> terstruktur yang diunggah ke <em>Shared Drive</em> perusahaan dengan komponen minimal:
+                        </p>
+                        <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-medium">
+                            Kode & Nama Barang • Qty Fisik • Qty Sistem • Selisih Qty & Nilai (Rp) • Penyebab (<em>Root Cause</em>) • Rencana Perbaikan (<em>Action Plan</em>)
+                        </p>
+                    </div>
+
+                    <div class="bg-red-50/60 border border-red-200 border-l-4 border-l-[#c81e1e] rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-unigroup-red text-white text-[10px] font-bold uppercase">Aturan Baru</span>
+                            <h3 class="text-sm font-bold text-slate-900">Presentasi Wajib (Mandatory Review Meeting)</h3>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Setiap hasil <strong>SO Bulanan maupun SO Berkala</strong> <strong>wajib dipresentasikan langsung</strong> oleh SPV FAT & SPV Gudang di hadapan <strong>Manager Frontend & C-Level</strong>. Tidak ada lagi laporan yang sekadar dikirim ke grup lalu ditutup tanpa pembahasan selisih dan tindak lanjut.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAGIAN 05: Protokol Jalur Pengajuan & Matriks Anti-Salah Jalur -->
+            <section class="avoid-break">
+                <div class="flex items-center gap-3 mb-4 pb-2 border-b-2 border-slate-200">
+                    <span class="bg-unigroup-red text-white text-xs font-bold px-2.5 py-1 rounded-md">05</span>
+                    <h2 class="text-base sm:text-lg font-bold text-unigroup-navy uppercase tracking-wide">Protokol Jalur Pengajuan & Matriks Anti-Salah Jalur <span class="text-xs font-semibold text-unigroup-red normal-case">(Anti-Bypass Rules)</span></h2>
+                </div>
+
+                <!-- Peringatan Tegas (Netral untuk semua divisi) -->
+                <div class="mb-4 bg-red-50 border border-red-200 border-l-4 border-l-[#c81e1e] rounded-lg p-3.5 text-xs text-slate-800 leading-relaxed">
+                    <strong class="text-unigroup-red uppercase tracking-wide">Prinsip Utama:</strong> Seluruh permintaan lintas divisi dilarang dilakukan secara lisan, japri terpisah, atau melewati atasan langsung/PIC resmi. Seluruh divisi pendukung (HR, FAT, dan Admin) berhak menolak atau mengembalikan pengajuan yang belum melalui jalur resmi di bawah ini.
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                        <thead>
+                            <tr class="bg-unigroup-navy text-white">
+                                <th class="py-3 px-3 font-semibold w-[22%]">Jenis Aktivitas / Pengajuan</th>
+                                <th class="py-3 px-3 font-semibold w-[24%]">Contoh Salah Jalur <span class="text-red-300 font-normal">(Dilarang)</span></th>
+                                <th class="py-3 px-3 font-semibold w-[28%]">Jalur Resmi Wajib <span class="text-emerald-300 font-normal">(Benar)</span></th>
+                                <th class="py-3 px-3 font-semibold w-[26%]">Aturan Penguncian & Kontrol</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-slate-900 align-top">1. Pengajuan Tenaga Kerja / Freelance</td>
+                                <td class="py-3 px-3 text-slate-700 align-top">Staf Gudang / SPV Gudang → Staf Auditor Lapangan → Manager HR tanpa izin atasan terkait & Manager Frontend.</td>
+                                <td class="py-3 px-3 align-top">
+                                    <p class="font-semibold text-unigroup-navy">Kepala Divisi Pengaju (SPV Gudang / Manager PPIC / SPV FAT) → ACC Manager Frontend → Eksekusi Manager HR.</p>
+                                </td>
+                                <td class="py-3 px-3 text-slate-600 align-top">Pengajuan wajib dilakukan secara tertulis di grup resmi (jumlah orang, hari, target area & pengawas) dan telah mendapat ACC sebelum diproses lebih lanjut.</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-slate-900 align-top">2. Perubahan Jadwal / Perjalanan Dinas SO</td>
+                                <td class="py-3 px-3 text-slate-700 align-top">Staf lapangan langsung mengubah jadwal atau berangkat dinas tanpa sepengetahuan Manager Frontend.</td>
+                                <td class="py-3 px-3 align-top">
+                                    <p class="font-semibold text-unigroup-navy">Jabatan Pengaju → ACC Manager Frontend & C-Level (bila luar kota) → Info Manager HR & Grup SO Internal.</p>
+                                </td>
+                                <td class="py-3 px-3 text-slate-600 align-top">Tidak ada surat tugas, akomodasi, atau perubahan jadwal yang dianggap sah tanpa konfirmasi tertulis sebelum pelaksanaan.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-slate-900 align-top">3. Adjustment / Koreksi Stok di Accurate</td>
+                                <td class="py-3 px-3 text-slate-700 align-top">Admin Gudang / Staf langsung mengubah angka stok sistem tanpa Berita Acara atau tanpa izin CFO.</td>
+                                <td class="py-3 px-3 align-top">
+                                    <p class="font-semibold text-unigroup-navy">Inventory Control (Verifikasi Fisik) → SPV FAT / Accounting Staff (Berita Acara) → Review Manager Frontend → ACC CFO → Input Accurate.</p>
+                                </td>
+                                <td class="py-3 px-3 text-slate-600 align-top">Selisih wajib disertai <em>root cause</em> jelas dan bukti hitung ulang. Dilarang melakukan penyesuaian sepihak.</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-slate-900 align-top">4. Pengiriman / DO Darurat Saat Cut-Off</td>
+                                <td class="py-3 px-3 text-slate-700 align-top">Tim Sales / Admin langsung menginstruksikan gudang mengeluarkan barang saat SO berlangsung.</td>
+                                <td class="py-3 px-3 align-top">
+                                    <p class="font-semibold text-unigroup-navy">Sales Admin → ACC Manager Frontend & C-Level → Eksekusi SPV / Admin Gudang.</p>
+                                </td>
+                                <td class="py-3 px-3 text-slate-600 align-top">Pergerakan barang saat SO dibekukan total kecuali kondisi darurat yang mendapat <em>approval</em> tertulis dan dicatat khusus.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-slate-900 align-top">5. Penyimpanan File / Data Olahan SO</td>
+                                <td class="py-3 px-3 text-slate-700 align-top">File rekapan disimpan di laptop/HP pribadi atau hanya dikirim lewat japri saat diminta.</td>
+                                <td class="py-3 px-3 align-top">
+                                    <p class="font-semibold text-unigroup-navy">Seluruh Data Mentah & Olahan (RM, FG, WIP, Aksesoris) → Upload ke Shared Drive Perusahaan (Folder SO).</p>
+                                </td>
+                                <td class="py-3 px-3 text-slate-600 align-top">Wajib dapat diakses <em>real-time</em> oleh Manager Frontend, SPV FAT, dan Accounting Staff sebagai <em>backup</em> penuh.</td>
+                            </tr>
+                            <tr class="bg-slate-50/60 hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-slate-900 align-top">6. Pengajuan Lembur & Biaya Operasional SO</td>
+                                <td class="py-3 px-3 text-slate-700 align-top">Klaim lembur atau biaya makan/transport diajukan mendadak pasca-kegiatan tanpa persetujuan awal.</td>
+                                <td class="py-3 px-3 align-top">
+                                    <p class="font-semibold text-unigroup-navy">Kepala Divisi Terkait → ACC Manager Frontend → Validasi Manager HR → Pencairan CFO / Finance.</p>
+                                </td>
+                                <td class="py-3 px-3 text-slate-600 align-top">Tanpa persetujuan awal (sebelum lembur/biaya keluar), HR dan Finance berhak menunda atau menolak pencairan klaim.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer & Credits -->
+        <footer class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 avoid-break">
+            <span class="font-medium text-slate-700">Prepared & Structured by Lucky Rachmadi Widodo | Frontend Manager — UNIGROUP © 2026</span>
+            <span id="print-date">Tanggal Dokumen: -</span>
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * Menampilkan tanggal cetak saat halaman dimuat
+         */
+        function setDocumentDate() {
+            try {
+                const dateEl = document.getElementById('print-date');
+                if (dateEl) {
+                    const now = new Date();
+                    const options = { day: '2-digit', month: 'long', year: 'numeric' };
+                    dateEl.textContent = 'Tanggal Cetak: ' + now.toLocaleDateString('id-ID', options);
+                }
+            } catch (err) {
+                console.error('Gagal memuat tanggal dokumen:', err);
+            }
+        }
+
+        /**
+         * Membuka atau menutup seluruh kartu rincian jabatan (accordion)
+         * @param {boolean} isOpen - true untuk membuka semua, false untuk menutup semua
+         */
+        function toggleAllRoles(isOpen) {
+            try {
+                const cards = document.querySelectorAll('#roles-accordion details.role-card');
+                cards.forEach((card) => {
+                    card.open = isOpen;
+                });
+            } catch (err) {
+                console.error('Gagal mengubah status accordion:', err);
+            }
+        }
+
+        /**
+         * Membuka seluruh accordion sebelum dialog cetak agar PDF menampilkan semua rincian tugas
+         */
+        function printDocument() {
+            try {
+                toggleAllRoles(true);
+                setTimeout(() => {
+                    window.print();
+                }, 100);
+            } catch (err) {
+                console.error('Gagal membuka dialog cetak:', err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', setDocumentDate);
+    </script>
+</body>
+</html>
